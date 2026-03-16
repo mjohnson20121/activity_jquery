@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Common Uses of jQuery</title>
+        <script src="jquery-4.0.0.js"></script>
+		<script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+        <script src="jquery.validate.js"></script>
+		<style>
+            input:invalid, textarea:invalid, .required {
+              border: 2px solid red;
+              border-radius: 5px;
+            }
+            input:focus:invalid, textarea:focus:invalid  {
+              border: none;
+            }
+			p {
+				width: 30%;
+			}
+        </style>
+    </head>
+    <body>
+       <h1>Common Uses of jQuery</h1>
+        <p>jQuery makes it easier to modify DOM elements using simple and direct syntax. It conveniently makes use of CSS selectors to target specific elements. Common uses of jQuery include DOM manipulation, event handling, animation, and AJAX requests.</p>
+		<section>
+			<h2>Contact Form</h2>
+			<span class="form_errors"></span>
+			<form id="feedback_form">
+				<fieldset>
+					<label for="f_name">First Name:</label>
+  					<input type="text" id="f_name" name="f_name" required>
+  					<br>
+  					<label for="l_name">Last name:</label>
+  					<input type="text" id="l_name" name="l_name" required>
+  					<br>
+  					<label for="email">Email:</label>
+  					<input type="email" id="email" name="email" minlength='8' required>
+  					<br>
+  					<label for="nature">What is the purpose of your visit?</label>
+					<select id="nature" name="nature" required>
+  						<option value="my_account">My Account</option>
+  						<option value="billing">Billing</option>
+  						<option value="product_support">Product Support</option>
+  						<option value="other">Other</option>
+					</select>
+					<textarea name="message" id='message' rows="10" cols="50" maxlength="400" placeholder="Type your message here" required></textarea>
+					<br>
+					<span id='maxLenMsg'></span>
+					<br>
+					<span class='required'>Required input fields are highlighted in red.</span>
+					<br>
+					<span class="form_errors"></span>
+					<br>
+					<input type="submit" value="Submit">
+				</fieldset>
+			</form>
+			<br>
+			<a href="https://jqueryvalidation.org/ " target="_blank" title="A link to jQuery Validation Plugin">jQuery Validation Plugin</a>
+		</section>
+        
+         <script>
+           $(document).ready(function() {
+                $("p").css("color", "blue");
+				$("#feedback_form").validate({
+					invalidHandler: function(event, validator)
+					{
+						var errors = validator.numberOfInvalids();
+						var message = '';
+						if (errors) {
+							if(errors == 1) {
+								message = 'You missed 1 field. It has been highlighted';
+								}
+								else
+								{
+								message = 'You missed ' + errors + ' fields. They have been highlighted';
+								}
+								$(".form_errors").addClass("required");
+								$(".form_errors").html(message);
+								$(".form_errors").show();
+								}
+								else
+								{
+								$(".form_errors").removeClass("required");
+								$(".form_errors").html('');
+								$(".form_errors").hide();
+								}
+					}
+				});
+			});
+        </script>
+    </body>
+</html>
